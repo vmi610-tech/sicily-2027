@@ -88,6 +88,8 @@ a{color:var(--sea)}
 .date{flex:0 0 52px;text-align:center;background:linear-gradient(180deg,#e0415a,#c42a41);color:#fff;border-radius:10px;padding:6px 0}
 .date .dn{display:block;font-family:'Playfair Display',serif;font-size:1.4rem;font-weight:700;line-height:1.1;color:#fff !important}
 .date .dm{display:block;font-size:.6rem;letter-spacing:2px;color:#fff;opacity:.9;font-weight:700}
+.day.today{border:2px solid var(--lemon);box-shadow:0 0 0 3px rgba(242,182,50,.25),0 2px 10px var(--shadow)}
+.today-tag{display:inline-block;margin-left:6px;padding:1px 7px;border-radius:8px;background:var(--lemon);color:var(--basalt);font-weight:700;letter-spacing:1px}
 .dt{flex:1;min-width:0}
 .dname{font-family:'DM Mono',monospace;font-size:.66rem;letter-spacing:.5px;text-transform:uppercase;color:var(--muted)}
 .dlabel{font-weight:700;font-size:1rem;line-height:1.25;margin:1px 0 5px;color:var(--basalt)}
@@ -646,6 +648,22 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   tick();setInterval(tick,60000);
 })();
 
+// ---- Today: during the trip, open and jump to today's card ----
+// Uses the phone's own date, which switches to Sicily time on arrival.
+// Preview any day with ?today=2027-07-28 at the end of the address.
+(function(){
+  var m=location.search.match(/[?&]today=(\d{4})-(\d{2})-(\d{2})/), y, mo, d;
+  if(m){y=+m[1];mo=+m[2];d=+m[3];}
+  else{var n=new Date();y=n.getFullYear();mo=n.getMonth()+1;d=n.getDate();}
+  if(y!==2027) return;
+  var card=document.getElementById('d'+('0'+mo).slice(-2)+('0'+d).slice(-2));
+  if(!card||!card.classList.contains('day')) return;
+  card.classList.add('open','today');
+  var name=card.querySelector('.dname');
+  if(name){var tag=document.createElement('span');tag.className='today-tag';tag.textContent='Today';name.appendChild(tag);}
+  window.addEventListener('load',function(){card.scrollIntoView({block:'start'});});
+})();
+
 // ---- Sky animation ----
 function SkyScene(canvasId, condition) {
   var c=document.getElementById(canvasId), ctx=c.getContext('2d');
@@ -749,6 +767,13 @@ function toggleMap(){
   if(on) setMapRegion(mapRegion); else window.scrollTo(0,0);
 }
 function mapSrc(q){return 'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed';}
+var MAP_OFFLINE='<body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#efe6d6;font:15px system-ui,sans-serif;color:#233f8a;text-align:center;padding:20px;box-sizing:border-box">'
+  +'<div><div style="font-size:2rem">📵</div><b>No signal — the map needs a connection.</b><br>The places below still work: “↗ Open” uses the Google Maps app, which can show maps you downloaded for offline use.</div></body>';
+function showMap(q){
+  var f=document.getElementById('map-frame');
+  if(navigator.onLine===false){f.removeAttribute('src');f.srcdoc=MAP_OFFLINE;}
+  else{f.removeAttribute('srcdoc');f.src=mapSrc(q);}
+}
 function setMapRegion(r){
   mapRegion=r;
   ['palermo','ortigia','taormina'].forEach(function(x){document.getElementById('mt-'+x).classList.toggle('active',x===r);});
@@ -758,10 +783,15 @@ function setMapRegion(r){
     var d=document.createElement('div'); d.className='map-item';
     d.innerHTML='<div class="mn"><div class="mt">'+it.n+'</div><div class="ms">'+(it.note||'')+'</div></div>'
       +'<a href="https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.q)+'" target="_blank" rel="noopener" onclick="event.stopPropagation()">↗ Open</a>';
-    d.onclick=function(){document.getElementById('map-frame').src=mapSrc(it.q);};
+    d.onclick=function(){showMap(it.q);};
     list.appendChild(d);
   });
-  if(items.length) document.getElementById('map-frame').src=mapSrc(items[0].q);
+  if(items.length) showMap(items[0].q);
+}
+
+// ---- Offline: save the app on the phone so it opens with no signal ----
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){});});
 }
 </script>
 </body>
