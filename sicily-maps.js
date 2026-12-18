@@ -36,7 +36,7 @@ window.SICILY_MAPS = {
   taormina: [
     {n:'Villa Taormina (hotel)', q:'Hotel Villa Taormina Via Tommaso Fazzello 39 Taormina', note:'Home base · Jul 31–Aug 5'},
     {n:'Porta Catania', q:'Porta Catania Taormina', note:'Town Walk starts here'},
-    {n:'Teatro Antico di Taormina', q:'Teatro Antico di Taormina', note:'Aug 4 · open 9:00'},
+    {n:'Teatro Antico di Taormina', q:'Teatro Antico di Taormina', note:'Aug 1 · open 9:00'},
     {n:'Villa Comunale', q:'Giardini della Villa Comunale Taormina', note:'Aug 1'},
     {n:'Piazza IX Aprile', q:'Piazza IX Aprile Taormina', note:'Walk stop 8'},
     {n:'Palazzo Corvaja', q:'Palazzo Corvaja Taormina', note:'Walk ends nearby'},
