@@ -24,7 +24,7 @@
   --sea:#1f7f86; --sea-light:#8fd3d9;
   --lemon:#f2b632; --cream:#faf5ec; --limestone:#efe6d6;
   --text:#2a2320; --muted:#7a6f66; --card:#fffdf8; --line:rgba(42,35,32,.12);
-  --green:#2f7d5b; --amber:#c98a0a; --shadow:rgba(28,25,23,.12);
+  --green:#2f7d5b; --ochre:#8a5a00; --shadow:rgba(28,25,23,.12);
 }
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
@@ -101,8 +101,8 @@ a{color:var(--sea)}
 @keyframes fade{from{opacity:0;transform:translateY(-4px)}to{opacity:1;transform:none}}
 
 .b{display:inline-block;font-size:.6rem;font-weight:700;letter-spacing:.6px;text-transform:uppercase;padding:3px 8px;border-radius:10px;white-space:nowrap}
-.b-booked{background:#dff3e8;color:var(--green)}
-.b-soon{background:#fdf0cf;color:var(--amber)}
+.b-soon{background:#fdf0cf;color:var(--basalt)}
+.b-urgent{background:var(--lemon);color:var(--basalt)}
 .b-open{background:#ece7df;color:var(--muted)}
 .b-travel{background:#dcebf2;color:var(--sea)}
 .b-star{background:#fde4da;color:var(--ember-deep)}
@@ -119,7 +119,7 @@ a{color:var(--sea)}
 .evn ul{margin:4px 0 0;padding-left:18px}
 .evn li{margin:2px 0}
 .booking-link{display:inline-flex;align-items:center;min-height:36px;margin-top:6px;margin-right:12px;font-size:.78rem;font-weight:600;color:var(--sea);text-decoration:none}
-.warn{color:var(--amber);font-weight:600}
+.warn{color:var(--ochre);font-weight:600}
 
 /* QUICK REF */
 .ref-card{background:var(--basalt);color:#f5efe6;border-radius:16px;padding:18px 16px 8px;margin-top:40px;box-shadow:0 6px 20px rgba(0,0,0,.25)}
@@ -208,7 +208,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="day-head" onclick="toggleDay('d0722')">
     <div class="date"><span class="dn">22</span><span class="dm">JUL</span></div>
     <div class="dt"><div class="dname">Thursday · Day 1</div><div class="dlabel">Fly overnight ✈️</div>
-      <div class="strip"><span class="b b-travel">✈️ Travel</span><span class="b b-soon">⚠️ Flights</span></div></div>
+      <div class="strip"><span class="b b-travel">✈️ Travel</span><span class="b b-urgent">❗ Flights</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
@@ -221,13 +221,13 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="day-head" onclick="toggleDay('d0723')">
     <div class="date"><span class="dn">23</span><span class="dm">JUL</span></div>
     <div class="dt"><div class="dname">Friday · Day 2</div><div class="dlabel">Arrive Palermo 🏛</div>
-      <div class="strip"><span class="b b-booked">✅ Hotel</span><span class="b b-soon">⚠️ Dinner</span></div></div>
+      <div class="strip"><span class="b b-soon">⚠️ Dinner</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
     <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">🚕</span>Airport → hotel <span class="b b-travel">Travel</span></div>
       <div class="evn">PMO → Delle Vittorie, Via Bari 52 (~30–45 min). Taxi or pre-booked transfer — Uber coverage in Sicily is limited. The hotel is inside the ZTL, so no driving in.</div></div></div>
-    <div class="ev"><div class="pill">12:00</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Check-in — Delle Vittorie Luxury Suites &amp; Rooms <span class="b b-booked">✅ Booked</span></div>
+    <div class="ev"><div class="pill">12:00</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Check-in — Delle Vittorie Luxury Suites &amp; Rooms</div>
       <div class="evn">Suite Roof Top, 4 adults · arrival time on booking 12:00 · pay at the hotel.<br><span class="warn">⚠️ Ask about early check-in / bag drop — we land in the morning.</span></div></div></div>
     <div class="ev"><div class="pill">PM</div><div class="evb"><div class="evt"><span class="ic">🏛</span>Afternoon wander</div>
       <div class="evn">Mercato Ballarò, Quattro Canti, Palermo Cathedral.</div></div></div>
@@ -332,7 +332,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="day-head" onclick="toggleDay('d0728')">
     <div class="date"><span class="dn">28</span><span class="dm">JUL</span></div>
     <div class="dt"><div class="dname">Wednesday · Day 7</div><div class="dlabel">Palermo → Ortigia 🚗</div>
-      <div class="strip"><span class="b b-travel">🚗 Car pickup</span><span class="b b-soon">⚠️ Hotel not booked</span><span class="b b-soon">⚠️ Ranieri</span></div></div>
+      <div class="strip"><span class="b b-travel">🚗 Car pickup</span><span class="b b-urgent">❗ Hotel not booked</span><span class="b b-soon">⚠️ Ranieri</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
@@ -340,7 +340,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
       <div class="evn">Office outside the ZTL — near Palermo Centrale or Politeama, not the airport. Book ahead for July. Keep the car through Aug 5 (drop-off at CTA). <span class="warn">⚠️ Check the one-way drop fee.</span></div></div></div>
     <div class="ev"><div class="pill">Mid-AM</div><div class="evb"><div class="evt"><span class="ic">🚗</span>Drive Palermo → Ortigia (~3 hrs) <span class="b b-travel">Travel</span></div>
       <div class="evn">Straight drive — leave mid-morning, arrive early afternoon.</div></div></div>
-    <div class="ev"><div class="pill">Check-in</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Ortigia hotel <span class="b b-soon">⚠️ TBD</span></div>
+    <div class="ev"><div class="pill">Check-in</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Ortigia hotel <span class="b b-urgent">❗ Not booked</span></div>
       <div class="evn">Algilà Ortigia Charme Hotel is the preferred pick — waiting on a refundable rate. Ortea Palace and Maniace are backups. Confirm ZTL plate registration and parking (Molo Sant'Antonio / Talete lots) with whichever hotel is chosen. See Quick Ref.</div></div></div>
     <div class="ev"><div class="pill">PM</div><div class="evb"><div class="evt"><span class="ic">🏝</span>Ortigia Walk (Rick Steves Sicily, pp. 298–308)</div>
       <div class="evn">~1 hr, from Ponte Santa Lucia to the Fountain of Arethusa and the bay viewpoint. Cooler later in the afternoon.
@@ -396,12 +396,12 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="day-head" onclick="toggleDay('d0731')">
     <div class="date"><span class="dn">31</span><span class="dm">JUL</span></div>
     <div class="dt"><div class="dname">Saturday · Day 10</div><div class="dlabel">Ortigia → Taormina 🌋</div>
-      <div class="strip"><span class="b b-booked">✅ Villa Taormina</span><span class="b b-travel">🚗 Drive</span></div></div>
+      <div class="strip"><span class="b b-travel">🚗 Drive</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
     <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">🚗</span>Check out · drive Ortigia → Taormina (~1.5 hrs) <span class="b b-travel">Travel</span></div></div></div>
-    <div class="ev"><div class="pill">14:00</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Check-in — Villa Taormina <span class="b b-booked">✅ Booked</span></div>
+    <div class="ev"><div class="pill">14:00</div><div class="evb"><div class="evt"><span class="ic">🏨</span>Check-in — Villa Taormina</div>
       <div class="evn">Jul 31–Aug 5, 5 nights · two Garden Rooms side by side · breakfast included · arrival 14:00. Boutique hotel close to Corso Umberto, with a pool and garden.</div></div></div>
     <div class="ev"><div class="pill">Dinner</div><div class="evb"><div class="evt"><span class="ic">🍽</span>Osteria Rosso Divino or Médousa Bistrot <span class="b b-soon">⚠️ Reserve</span></div></div></div>
   </div>
@@ -410,14 +410,13 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
 <div class="day" id="d0801">
   <div class="day-head" onclick="toggleDay('d0801')">
     <div class="date"><span class="dn">1</span><span class="dm">AUG</span></div>
-    <div class="dt"><div class="dname">Sunday · Day 11</div><div class="dlabel">Greek Theatre + town 🏛</div>
-      <div class="strip"><span class="b b-soon">⚠️ Theatre tickets</span><span class="b b-soon">⚠️ Dinner</span></div></div>
+    <div class="dt"><div class="dname">Sunday · Day 11</div><div class="dlabel">Taormina town 🍋</div>
+      <div class="strip"><span class="b b-soon">⚠️ Dinner</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
-    <div class="ev"><div class="pill">9:00</div><div class="evb"><div class="evt"><span class="ic">🏛</span>Teatro Antico di Taormina <span class="b b-star">⭐</span></div>
-      <div class="evn">3rd c BC Greek theatre with Etna as the backdrop. Cruise crowds flood it ~10:00–14:00 — arrive at 9:00 when it opens, or go about an hour before closing. Buy tickets online a day ahead.</div>
-      <a class="booking-link" href="https://www.aditusculture.com" target="_blank" rel="noopener">↗ aditusculture.com</a></div></div>
+    <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">☕</span>Easy start</div>
+      <div class="evn">Slow breakfast at the hotel, pool, then into town. Greek Theatre is on Aug 4 — today is the free first Sunday, so it'll be packed.</div></div></div>
     <div class="ev"><div class="pill">Midday</div><div class="evb"><div class="evt"><span class="ic">🌳</span>Villa Comunale + lunch at Al Giardino</div>
       <div class="evn">Public gardens, a shaded stroll just off Corso Umberto — do it midday when it's hottest. Lunch at Al Giardino (Via Bagnoli Croci 84, across from the gardens). <span class="warn">⚠️ Mixed signals online (OpenTable says permanently closed; TheFork lists it open) — call +39 339 300 1720 before counting on it.</span></div></div></div>
     <div class="ev"><div class="pill">PM</div><div class="evb"><div class="evt"><span class="ic">🍰</span>La Pignolata Guinness Cannoli (Da Onofrio) <span class="b b-star">⭐</span></div>
@@ -475,13 +474,16 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
 <div class="day" id="d0804">
   <div class="day-head" onclick="toggleDay('d0804')">
     <div class="date"><span class="dn">4</span><span class="dm">AUG</span></div>
-    <div class="dt"><div class="dname">Wednesday · Day 14</div><div class="dlabel">Free day + final dinner 🍷</div>
-      <div class="strip"><span class="b b-soon">⚠️ Final dinner</span><span class="b b-star">🎂 Last night</span></div></div>
+    <div class="dt"><div class="dname">Wednesday · Day 14</div><div class="dlabel">Greek Theatre + final dinner 🍷</div>
+      <div class="strip"><span class="b b-soon">⚠️ Theatre tickets</span><span class="b b-soon">⚠️ Final dinner</span><span class="b b-star">🎂 Last night</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
-    <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">🌅</span>Slow morning</div>
-      <div class="evn">Breakfast at the hotel, pool, last gelato on Corso Umberto, final ceramics shopping.</div></div></div>
+    <div class="ev"><div class="pill">9:00</div><div class="evb"><div class="evt"><span class="ic">🏛</span>Teatro Antico di Taormina <span class="b b-star">⭐</span><span class="b b-soon">⚠️ Tickets</span></div>
+      <div class="evn">3rd c BC Greek theatre with Etna as the backdrop, ~1 hr. Cruise crowds flood it ~10:00–14:00, so be there at 9:00 when it opens. Buy tickets online a day ahead.</div>
+      <a class="booking-link" href="https://www.aditusculture.com" target="_blank" rel="noopener">↗ aditusculture.com</a></div></div>
+    <div class="ev"><div class="pill">Late AM</div><div class="evb"><div class="evt"><span class="ic">🌅</span>Slow rest of the morning</div>
+      <div class="evn">Pool, last gelato on Corso Umberto, final ceramics shopping.</div></div></div>
     <div class="ev"><div class="pill">PM</div><div class="evb"><div class="evt"><span class="ic">🏊</span>Keep it loose</div>
       <div class="evn">Pool time — no beach (Aug 3 was the beach day).</div></div></div>
     <div class="ev"><div class="pill">Sunset</div><div class="evb"><div class="evt"><span class="ic">🌅</span>Castelmola <span class="b b-star">⭐</span></div>
@@ -501,7 +503,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="day-head" onclick="toggleDay('d0805')">
     <div class="date"><span class="dn">5</span><span class="dm">AUG</span></div>
     <div class="dt"><div class="dname">Thursday · Day 15</div><div class="dlabel">Taormina → CTA → home ✈️</div>
-      <div class="strip"><span class="b b-travel">🚗 Drop car at CTA</span><span class="b b-soon">⚠️ Flights</span></div></div>
+      <div class="strip"><span class="b b-travel">🚗 Drop car at CTA</span><span class="b b-urgent">❗ Flights</span></div></div>
     <div class="chev">›</div>
   </div>
   <div class="day-body">
@@ -561,9 +563,9 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="ref-sec">
     <h3>🏨 Hotels</h3>
     <ul>
-      <li><b>Palermo ✅ Delle Vittorie</b> — Via Bari 52 · Suite Roof Top · Jul 23–28 · free cancellation until Jul 9, 2027 · pay at hotel</li>
+      <li><b>Palermo · Delle Vittorie</b> — Via Bari 52 · Suite Roof Top · Jul 23–28 · free cancellation until Jul 9, 2027 · pay at hotel</li>
       <li><b>Ortigia ⚠️ TBD</b> — Algilà: Via Vittorio Veneto 93 · <a href="tel:+390931465186">+39 0931 465 186</a> · <a href="https://www.algila.it" target="_blank" rel="noopener">algila.it</a></li>
-      <li><b>Taormina ✅ Villa Taormina</b> — Via Tommaso Fazzello 39 · <a href="tel:+390942620072">+39 0942 620072</a> · Jul 31–Aug 5 · free cancellation until Jul 16, 2027 (balance charged that day)</li>
+      <li><b>Taormina · Villa Taormina</b> — Via Tommaso Fazzello 39 · <a href="tel:+390942620072">+39 0942 620072</a> · Jul 31–Aug 5 · free cancellation until Jul 16, 2027 (balance charged that day)</li>
     </ul>
   </div>
 
