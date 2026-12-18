@@ -246,8 +246,8 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
     <div class="chev">›</div>
   </div>
   <div class="day-body">
-    <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">🏛</span>Norman Palace &amp; Palatine Chapel <span class="b b-soon">⚠️ Book ahead</span></div>
-      <div class="evn">UNESCO Arab-Norman palace; the Palatine Chapel has gold Byzantine mosaics on every surface. ~1.5 hrs. Sells out in summer.</div>
+    <div class="ev"><div class="pill">AM</div><div class="evb"><div class="evt"><span class="ic">🏛</span>Norman Palace &amp; Palatine Chapel <span class="b b-soon">⚠️ Book 3–4 wks</span></div>
+      <div class="evn">UNESCO Arab-Norman palace; the Palatine Chapel has gold Byzantine mosaics on every surface. ~1.5 hrs. Timed entry in summer and walk-ups are often sold out — book 3–4 weeks ahead.</div>
       <a class="booking-link" href="https://www.coopculture.it" target="_blank" rel="noopener">↗ coopculture.it</a></div></div>
     <div class="ev"><div class="pill">Midday</div><div class="evb"><div class="evt"><span class="ic">⛪</span>Cathedral of Monreale <span class="b b-star">⭐</span></div>
       <div class="evn">~30 min from the center by taxi. 6,340 sq m of gold mosaics — one of the greatest achievements of Norman art. Cloister views over the Conca d'Oro valley.</div></div></div>
@@ -540,7 +540,7 @@ footer{text-align:center;font-size:.7rem;color:var(--muted);padding:22px 0 0}
   <div class="ref-sec">
     <h3>🎫 Advance booking</h3>
     <ul>
-      <li>Norman Palace / Palatine Chapel — <a href="https://www.coopculture.it" target="_blank" rel="noopener">coopculture.it</a>, 1–2 wks ahead</li>
+      <li>Norman Palace / Palatine Chapel — <a href="https://www.coopculture.it" target="_blank" rel="noopener">coopculture.it</a>, 3–4 wks ahead (timed entry, sells out in summer)</li>
       <li>Agrigento + Villa Romana — private driver or tour; <a href="https://www.lavalledeitempli.it" target="_blank" rel="noopener">Valley of the Temples</a> · <a href="https://www.villaromanadelcasale.it" target="_blank" rel="noopener">Villa Romana</a></li>
       <li>Mt. Etna guided tour — ~1 wk ahead, check eruption status</li>
       <li>Sicily Active boat tour — <a href="https://www.sicilyactive.com" target="_blank" rel="noopener">sicilyactive.com</a>, well ahead in summer</li>
@@ -759,12 +759,17 @@ window.addEventListener('scroll',function(){
 
 // ---- Maps ----
 var mapRegion='palermo';
+var mapReturnY=0;
 function toggleMap(){
   var m=document.getElementById('map-tab');
   var on=!m.classList.contains('active');
+  if(on) mapReturnY=window.scrollY; // remember where you were
   m.classList.toggle('active',on);
   document.getElementById('main').style.display=on?'none':'';
-  if(on) setMapRegion(mapRegion); else window.scrollTo(0,0);
+  if(on){setMapRegion(mapRegion);return;}
+  // Back to the same spot, instantly (no smooth scroll from the top)
+  var root=document.documentElement; root.style.scrollBehavior='auto';
+  window.scrollTo(0,mapReturnY); root.style.scrollBehavior='';
 }
 function mapSrc(q){return 'https://maps.google.com/maps?q='+encodeURIComponent(q)+'&z=15&output=embed';}
 var MAP_OFFLINE='<body style="margin:0;display:flex;align-items:center;justify-content:center;height:100vh;background:#efe6d6;font:15px system-ui,sans-serif;color:#233f8a;text-align:center;padding:20px;box-sizing:border-box">'
